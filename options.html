@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cài đặt · MindNote</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="options.css">
+    <script type="module" src="options.js"></script>
+  </head>
+  <body>
+    <div class="settings-shell">
+      <header class="settings-header">
+        <a href="library.html" class="settings-brand" aria-label="Về thư viện MindNote"><span class="settings-brand-mark" aria-hidden="true">m<span>·</span></span>MindNote</a>
+        <a href="library.html" class="back-link"><span aria-hidden="true">←</span> Về thư viện</a>
+      </header>
+
+      <main>
+        <div class="settings-title"><p class="settings-eyebrow">SỔ TAY CỦA RIÊNG BẠN</p><h1>Dùng ngay.<br>Giữ lại lâu hơn.</h1><p>Lưu những điều đáng nhớ trước. Đăng nhập khi bạn muốn đồng bộ.</p></div>
+
+        <div class="settings-layout">
+          <aside class="settings-aside">
+            <div class="local-note"><span class="aside-symbol" aria-hidden="true">↳</span><h2>Cài xong, lưu được ngay.</h2><p>Bôi đen một đoạn trên web, chuột phải rồi chọn <strong>Lưu vào MindNote</strong>.</p><p>Ghi chú luôn được lưu trên máy trước. Bạn có thể dùng mà không cần đăng nhập.</p><a class="aside-library-link" href="library.html">Tiếp tục với thư viện <span aria-hidden="true">→</span></a></div>
+            <p class="privacy-note">Tài khoản giúp lưu bản sao và đồng bộ giữa các trình duyệt đã đăng nhập. Bạn cũng có thể xuất ghi chú trong thư viện để giữ riêng.</p>
+          </aside>
+
+          <div class="settings-sections">
+          <section class="settings-panel account-panel" aria-labelledby="account-heading">
+            <div class="panel-heading"><span class="section-number" aria-hidden="true">01</span><div><h2 id="account-heading">Tài khoản &amp; đồng bộ</h2><p>Tùy chọn. Ghi chú trên máy vẫn dùng được khi chưa đăng nhập.</p></div></div>
+            <p id="account-status" class="settings-status" role="status" aria-live="polite">Đang tải trạng thái tài khoản…</p>
+            <div id="account-local" class="account-local"><span class="local-indicator" aria-hidden="true"></span><div><strong>Đang dùng trên máy này</strong><p>Bạn đã sẵn sàng lưu ghi chú. Chưa có nội dung nào được đồng bộ lên tài khoản.</p></div></div>
+            <div id="account-auth-view">
+              <div class="auth-tabs" role="tablist" aria-label="Đăng nhập hoặc tạo tài khoản">
+                <button type="button" id="auth-login-tab" role="tab" aria-selected="true" aria-controls="account-form">Đăng nhập</button>
+                <button type="button" id="auth-register-tab" role="tab" aria-selected="false" aria-controls="account-form" tabindex="-1">Tạo tài khoản</button>
+              </div>
+              <form id="account-form" aria-labelledby="auth-login-tab">
+                <fieldset id="account-fields" disabled>
+                  <legend class="visually-hidden">Thông tin tài khoản MindNote</legend>
+                  <label class="field-label" for="account-email">Email</label>
+                  <input id="account-email" name="email" type="email" autocomplete="username" inputmode="email" maxlength="254" placeholder="ban@example.com" required>
+                  <label class="field-label" for="account-password">Mật khẩu</label>
+                  <input id="account-password" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" aria-describedby="password-help" required>
+                  <p class="field-help" id="password-help">Từ 10 đến 128 ký tự.</p>
+                  <div class="import-choice" id="import-choice" hidden>
+                    <label><input id="import-guest-notes" type="checkbox"><span id="import-choice-label">Chuyển ghi chú trên máy vào tài khoản này</span></label>
+                    <p>Chỉ chuyển khi bạn chọn mục này. Sau khi chuyển, các ghi chú thuộc tài khoản và được giữ riêng khi đăng xuất.</p>
+                  </div>
+                  <div class="auth-actions"><span id="auth-caption">Đăng nhập để tiếp tục đồng bộ ghi chú của bạn.</span><button type="submit" id="account-submit" class="settings-button save-button">Đăng nhập <span aria-hidden="true">→</span></button></div>
+                  <button type="button" id="cancel-reauthenticate" class="cancel-reauthenticate" hidden>← Quay lại tài khoản</button>
+                </fieldset>
+              </form>
+            </div>
+            <div id="account-connected" hidden>
+              <div class="connected-heading"><span class="account-avatar" aria-hidden="true">M</span><div><span class="connected-caption">TÀI KHOẢN CỦA BẠN</span><p id="account-user-email"></p></div></div>
+              <div class="sync-summary" aria-live="polite"><span id="sync-state-label">Chưa đồng bộ</span><p id="sync-detail"></p><p id="sync-last-time" hidden></p></div>
+              <p class="account-separation">Ghi chú của tài khoản được giữ riêng với những ghi chú dùng khi chưa đăng nhập. Đăng xuất sẽ đưa bạn trở lại thư viện trên máy.</p>
+              <div class="account-buttons"><button type="button" id="sync-now" class="settings-button save-button">Đồng bộ ngay</button><button type="button" id="reauthenticate" class="settings-button" hidden>Đăng nhập lại</button><button type="button" id="account-logout" class="settings-button">Đăng xuất</button></div>
+              <div class="import-existing" id="import-existing" hidden><p id="import-existing-label"></p><button id="import-existing-button" type="button" class="settings-button">Chuyển vào tài khoản</button><p class="field-help">Chỉ những ghi chú chưa đăng nhập mới được chuyển. Ghi chú đã đồng bộ của bạn vẫn được giữ.</p></div>
+            </div>
+          </section>
+
+          <details class="settings-panel advanced-panel" id="advanced-connections">
+            <summary><span class="section-number" aria-hidden="true">02</span><span><strong>Kết nối nâng cao (tùy chọn)</strong><small>Thiết lập gửi thêm ghi chú sang Telegram.</small></span><span class="details-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="advanced-content">
+            <h2 id="settings-heading" class="visually-hidden">Kết nối Telegram</h2>
+            <p id="settings-status" class="settings-status" role="status" aria-live="polite">Đang tải cài đặt…</p>
+            <button type="button" id="reload-connections" class="settings-button" hidden>Tải lại trang để cập nhật</button>
+
+            <form id="settings-form">
+              <fieldset id="settings-fields" disabled>
+                <legend class="visually-hidden">Thiết lập nơi lưu và Telegram</legend>
+
+                <label class="field-label" for="default-destination">Khi bấm lưu</label>
+                <select id="default-destination" name="defaultDestination">
+                  <option value="local">Lưu vào MindNote</option>
+                  <option value="telegram">Lưu vào MindNote và gửi Telegram</option>
+                </select>
+                <p class="field-help">MindNote vẫn lưu trước và đồng bộ theo tài khoản, nếu bạn đã đăng nhập.</p>
+
+                <div class="telegram-heading"><div><h3>Telegram</h3><p>Gửi ghi chú vào cuộc trò chuyện với bot.</p></div><label class="toggle-label"><input id="telegram-enabled" type="checkbox"><span class="toggle-track" aria-hidden="true"></span><span class="visually-hidden">Bật kết nối Telegram</span></label></div>
+
+                <div id="telegram-fields" hidden>
+                  <div class="setup-guide"><p class="setup-guide-title">Kết nối bot của bạn</p><ol><li>Mở <a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer">@BotFather</a>, dùng <code>/newbot</code> để tạo bot và lấy token.</li><li>Mở cuộc trò chuyện với bot vừa tạo, nhấn <strong>Start</strong> hoặc gửi một tin nhắn.</li><li>Dán token, bấm <strong>Tìm cuộc trò chuyện</strong> và chọn nơi nhận. Sau đó gửi tin nhắn thử bên dưới.</li></ol></div>
+
+                  <label class="field-label" for="bot-token">Bot token</label>
+                  <div class="token-input"><input id="bot-token" name="botToken" type="password" autocomplete="off" spellcheck="false" placeholder="123456789:AA…" maxlength="512"><button id="toggle-token" type="button" aria-label="Hiện bot token" aria-pressed="false">Hiện</button></div>
+                  <p class="field-help">Token được lưu trên máy này. Giữ riêng như mật khẩu.</p>
+
+                  <label class="field-label" for="chat-id">Chat ID</label>
+                  <div class="chat-id-controls"><input id="chat-id" name="chatId" type="text" autocomplete="off" spellcheck="false" placeholder="Chọn bên dưới hoặc nhập Chat ID" maxlength="128" aria-describedby="chat-id-help"><button type="button" class="settings-button discover-button" id="discover-chats">Tìm cuộc trò chuyện</button></div>
+                  <p class="field-help" id="chat-id-help">Mở bot của bạn, nhấn Start hoặc gửi một tin nhắn, rồi bấm tìm. MindNote chỉ đọc các cuộc trò chuyện từ tin nhắn gần đây gửi đến bot, không gửi tin nhắn khi tìm.</p>
+                  <div class="chat-discovery" id="chat-discovery" hidden><p class="discovery-status" id="discovery-status" role="status" aria-live="polite"></p><div class="discovered-chats" id="discovered-chats" aria-label="Chọn cuộc trò chuyện nhận ghi chú"></div></div>
+
+                  <button type="button" class="settings-button test-button" id="test-telegram"><span aria-hidden="true">↗</span> Gửi tin nhắn thử đến Telegram</button>
+                  <p class="field-help">Nút thử dùng thông tin đang nhập và chưa lưu cài đặt.</p>
+                  <div class="connection-note"><span aria-hidden="true">ⓘ</span><p>Khi kết nối, trình duyệt sẽ hỏi quyền truy cập <strong>api.telegram.org</strong>. Token chỉ được gửi đến Telegram. Nội dung chỉ được gửi khi bạn chọn gửi, hoặc bật Telegram làm nơi nhận mặc định.</p></div>
+                </div>
+
+                <div class="settings-actions"><span id="save-hint">Áp dụng cho các ghi chú lưu tiếp theo.</span><button type="submit" class="settings-button save-button" id="save-settings">Lưu cài đặt <span aria-hidden="true">→</span></button></div>
+              </fieldset>
+            </form>
+            </div>
+          </details>
+          </div>
+        </div>
+      </main>
+      <footer class="settings-footer"><span>Ít thao tác hơn. Nhiều ý tưởng được giữ lại hơn.</span><span>MindNote · Sổ tay của bạn</span></footer>
+    </div>
+  </body>
+</html>

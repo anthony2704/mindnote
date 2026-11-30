@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thư viện ghi chú · MindNote</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="library.css">
+    <script type="module" src="library.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Đến danh sách ghi chú</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Điều hướng thư viện">
+        <a class="brand" href="library.html" aria-label="MindNote, thư viện ghi chú">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>mindnote<span class="brand-dot">.</span></span>
+        </a>
+        <p class="sidebar-caption">MỘT CHÚT ĐÁNG NHỚ, MỖI NGÀY</p>
+        <nav class="collection-nav" aria-label="Bộ lọc ghi chú">
+          <button class="nav-item is-active" type="button" data-filter="all" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">▤</span>
+            <span>Tất cả ghi chú</span><span class="nav-count" id="count-all">0</span>
+          </button>
+          <button class="nav-item" type="button" data-filter="unreviewed">
+            <span class="nav-icon" aria-hidden="true">◷</span>
+            <span>Chưa đọc lại</span><span class="nav-count" id="count-unreviewed">0</span>
+          </button>
+          <button class="nav-item" type="button" data-filter="reviewed">
+            <span class="nav-icon" aria-hidden="true">✓</span>
+            <span>Đã đọc lại</span><span class="nav-count" id="count-reviewed">0</span>
+          </button>
+        </nav>
+        <div class="tags-heading">CHỦ ĐỀ <button type="button" id="clear-tag" hidden>Bỏ lọc</button></div>
+        <div id="tag-list" class="tag-list" aria-label="Lọc theo chủ đề"></div>
+        <p id="no-tags" class="no-tags">Thêm nhãn khi chỉnh sửa ghi chú để gom những ý tưởng cùng chủ đề.</p>
+        <div class="sidebar-bottom">
+          <div class="local-note"><span aria-hidden="true">◈</span><div><strong>Một góc riêng của bạn</strong><p id="local-storage-copy">Lưu ngay trên máy. Đăng nhập khi bạn muốn sao lưu và đồng bộ.</p></div></div>
+          <button type="button" class="settings-link" id="sidebar-settings"><span aria-hidden="true">⚙</span> Cài đặt &amp; kết nối</button>
+        </div>
+      </aside>
+      <main id="main" class="main-content" tabindex="-1">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">THƯ VIỆN CỦA BẠN</p>
+            <h1>Giữ lại điều đáng nhớ<span>.</span></h1>
+            <p class="header-description">Những câu hay, ý tưởng mới và đoạn hội thoại bạn muốn quay lại.</p>
+          </div>
+          <div class="page-actions">
+          <button class="button secondary header-settings" type="button" id="header-settings" aria-label="Mở cài đặt và kết nối" title="Cài đặt &amp; kết nối">⚙</button>
+          <button class="button secondary" type="button" id="import-notes"><span aria-hidden="true">↓</span> Nhập ghi chú</button>
+          <input id="import-file" class="visually-hidden" type="file" accept=".json,application/json" tabindex="-1" aria-label="Chọn tệp ghi chú JSON" hidden>
+          <details class="export-menu" id="export-menu">
+            <summary class="button secondary"><span aria-hidden="true">↗</span> Xuất tất cả <span class="small-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="export-options">
+              <p>Tải toàn bộ ghi chú về máy</p>
+              <button type="button" id="export-markdown">Markdown <span>.md</span></button>
+              <button type="button" id="export-json">Dữ liệu JSON <span>.json</span></button>
+            </div>
+          </details>
+          </div>
+        </header>
+        <section class="account-strip" aria-label="Tài khoản và đồng bộ">
+          <span class="account-symbol" aria-hidden="true">↥</span>
+          <div class="account-copy"><strong id="account-identity">Ghi chú của bạn, ngay tại đây.</strong><p id="account-status" role="status" aria-live="polite">Đang dùng trên máy này. Đăng nhập khi bạn muốn đồng bộ.</p><p id="account-error" class="account-error" hidden></p></div>
+          <div class="account-actions"><button class="button secondary" type="button" id="account-link">Đăng nhập để đồng bộ</button><button class="button secondary" type="button" id="sync-now" hidden>Đồng bộ ngay</button></div>
+        </section>
+        <section class="library-section" aria-labelledby="list-title">
+          <div class="library-toolbar">
+            <label class="search-box" for="search">
+              <span aria-hidden="true">⌕</span>
+              <input id="search" data-testid="note-search" type="search" aria-label="Tìm trong nội dung, ghi chú, nguồn và chủ đề" placeholder="Tìm trong những điều bạn đã lưu…" autocomplete="off">
+              <kbd aria-hidden="true">/</kbd>
+            </label>
+            <label class="sort-box" for="sort"><span>Sắp xếp</span>
+              <select id="sort" aria-label="Sắp xếp ghi chú">
+                <option value="newest">Mới nhất trước</option>
+                <option value="oldest">Cũ nhất trước</option>
+              </select>
+            </label>
+          </div>
+          <div class="section-heading">
+            <h2 id="list-title">Tất cả ghi chú <span id="result-count">0</span></h2>
+            <p id="collection-summary" aria-live="polite">Đang mở thư viện…</p>
+          </div>
+          <div class="error-panel" id="error-panel" role="alert" hidden>
+            <p id="load-error"></p>
+            <button class="button secondary" type="button" id="retry-load">Thử tải lại</button>
+          </div>
+          <div id="notes-grid" class="notes-grid" aria-busy="true"></div>
+          <div id="empty-state" data-testid="empty-state" class="empty-state" hidden>
+            <div class="empty-illustration" aria-hidden="true"><span class="empty-quote">“</span><i></i><i></i><i></i><span class="empty-spark">✦</span></div>
+            <p class="eyebrow">BẮT ĐẦU TỪ MỘT CÂU HAY</p>
+            <h3>Ý tưởng tiếp theo đang chờ bạn.</h3>
+            <p>Mở một trang web, bôi đen đoạn bạn muốn giữ,<br>rồi chuột phải → <strong>Lưu vào MindNote</strong>.</p>
+            <span class="empty-footnote">Dùng ngay không cần tài khoản. Đoạn đã chọn và đường dẫn nguồn sẽ được lưu cùng nhau.</span>
+          </div>
+          <div id="no-results" class="empty-state compact-empty" hidden>
+            <span class="no-results-icon" aria-hidden="true">⌕</span>
+            <h3>Chưa tìm thấy ghi chú phù hợp.</h3>
+            <p>Thử một từ khóa khác hoặc bỏ bộ lọc đang dùng.</p>
+            <button type="button" class="button secondary" id="reset-filters">Bỏ các bộ lọc</button>
+          </div>
+        </section>
+        <footer class="main-footer">Bôi đen một điều hay. Dành một lúc để đọc lại.</footer>
+      </main>
+    </div>
+    <dialog id="edit-dialog" class="note-dialog" aria-labelledby="edit-title">
+      <form id="edit-form">
+        <div class="dialog-heading"><div><p class="eyebrow">THÊM MỘT CHÚT NGỮ CẢNH</p><h2 id="edit-title">Ghi chú của bạn</h2></div><button class="close-dialog" type="button" id="close-edit" aria-label="Đóng">×</button></div>
+        <blockquote id="edit-preview" class="edit-preview"></blockquote>
+        <label for="edit-comment">Điều bạn muốn nhớ</label>
+        <textarea id="edit-comment" rows="5" maxlength="10000" placeholder="Vì sao đoạn này quan trọng với bạn?"></textarea>
+        <label for="edit-tags">Chủ đề</label>
+        <input id="edit-tags" type="text" maxlength="1000" placeholder="Ví dụ: học tập, công việc, ý tưởng">
+        <p class="field-hint">Ngăn cách các nhãn bằng dấu phẩy. Tối đa 20 nhãn, mỗi nhãn 40 ký tự.</p>
+        <p class="form-error" id="edit-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="button secondary" type="button" id="cancel-edit">Hủy</button><button class="button primary" type="submit" id="save-edit">Lưu thay đổi</button></div>
+      </form>
+    </dialog>
+    <dialog id="delete-dialog" class="note-dialog delete-dialog" aria-labelledby="delete-title">
+      <form id="delete-form">
+        <p class="eyebrow">DỌN LẠI THƯ VIỆN</p>
+        <h2 id="delete-title">Xóa ghi chú này?</h2>
+        <p id="delete-description">Ghi chú sẽ bị xóa khỏi trình duyệt này và không thể khôi phục.</p>
+        <p class="form-error" id="delete-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="button secondary" type="button" id="cancel-delete">Giữ lại</button><button class="button danger" type="submit" id="confirm-delete">Xóa ghi chú</button></div>
+      </form>
+    </dialog>
+    <dialog id="import-dialog" class="note-dialog import-dialog" aria-labelledby="import-title">
+      <form id="import-form">
+        <p class="eyebrow">MANG NHỮNG ĐIỀU HAY TRỞ LẠI</p>
+        <h2 id="import-title">Nhập bản ghi chú của bạn</h2>
+        <p id="import-summary"></p>
+        <p id="import-target" class="import-target"></p>
+        <p class="field-hint">Ghi chú hiện có được giữ nguyên. Ghi chú trùng ID sẽ được bỏ qua. Chỉ nội dung ghi chú được nhập, không thay đổi tài khoản hay cài đặt.</p>
+        <p class="form-error" id="import-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="button secondary" type="button" id="cancel-import">Hủy</button><button class="button primary" type="submit" id="confirm-import">Nhập ghi chú</button></div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MindNote</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="popup-header">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">m<span>·</span></span><span>MindNote</span></div>
+        <button type="button" class="icon-button" id="open-settings" aria-label="Mở cài đặt" title="Cài đặt">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9.5 3-.7 2.1-2 .9-2.1-.4-2 3.5 1.4 1.7v2.4l-1.4 1.7 2 3.5 2.1-.4 2 .9.7 2.1h4.1l.7-2.1 2-.9 2.1.4 2-3.5-1.4-1.7v-2.4l1.4-1.7-2-3.5-2.1.4-2-.9-.7-2.1z"/><circle cx="11.5" cy="12" r="3"/></svg>
+        </button>
+      </header>
+
+      <section class="capture-section" aria-labelledby="capture-heading">
+        <p class="eyebrow">MỘT GÓC NHỎ CHO Ý TƯỞNG</p>
+        <h1 id="capture-heading">Giữ lại điều<br>đáng nhớ.</h1>
+        <p class="capture-description">Một đoạn hay hôm nay.<br>Một ý tưởng hữu ích ngày mai.</p>
+        <button type="button" class="popup-button primary-button capture-button" id="save-selection" disabled>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>
+          <span>Lưu đoạn đang chọn</span>
+        </button>
+        <p class="capture-hint">Hoặc bôi đen trên trang → chuột phải → Lưu vào MindNote.</p>
+        <p class="destination" id="destination">Đang tải nơi lưu…</p>
+      </section>
+
+      <section class="page-tools" aria-label="Ghi chú trên trang đang mở">
+        <button type="button" class="popup-button page-sidebar-button" id="open-page-sidebar" disabled><span aria-hidden="true">▥</span> Mở ghi chú trên trang</button>
+        <button type="button" class="page-tools-toggle" id="toggle-page-tools" aria-pressed="false" aria-describedby="page-tools-hint" disabled>Bật nút lưu trên website này</button>
+        <p id="page-tools-hint" class="page-tools-hint" role="status" aria-live="polite">Đang kiểm tra trang đang mở…</p>
+      </section>
+
+      <section class="popup-account" aria-label="Tài khoản và đồng bộ">
+        <div class="popup-account-copy"><strong id="popup-account-identity">Không cần tài khoản để bắt đầu</strong><p id="popup-account-status" role="status" aria-live="polite">Đang dùng trên máy này</p></div>
+        <div class="popup-account-actions"><button type="button" class="text-button" id="popup-account-link">Đăng nhập để đồng bộ</button><button type="button" class="text-button" id="popup-sync-now" hidden>Đồng bộ ngay</button></div>
+      </section>
+
+      <p id="popup-status" class="status-message" role="status" aria-live="polite" hidden></p>
+
+      <details class="quick-note" id="quick-note">
+        <summary><span aria-hidden="true">＋</span> Tự viết hoặc dán một ghi chú</summary>
+        <form id="quick-note-form">
+          <label class="visually-hidden" for="quick-note-text">Nội dung ghi chú nhanh</label>
+          <textarea id="quick-note-text" placeholder="Ý tưởng vừa xuất hiện…" rows="4" maxlength="100000" required disabled></textarea>
+          <div class="quick-note-footer"><span>Chỉ nội dung bạn nhập được lưu.</span><button type="submit" class="popup-button small-button" id="save-quick-note" disabled>Lưu ghi chú</button></div>
+        </form>
+      </details>
+
+      <section class="recent-section" aria-labelledby="recent-heading">
+        <div class="section-heading"><h2 id="recent-heading">Vừa lưu gần đây</h2><span class="note-count" id="note-count">—</span></div>
+        <div id="recent-notes" class="recent-notes"><p class="empty-copy">Đang mở sổ ghi chú…</p></div>
+      </section>
+
+      <footer class="popup-footer">
+        <span id="unreviewed-count">Ghi chú luôn ở trong tầm tay.</span>
+        <button type="button" class="text-button" id="open-library">Mở thư viện <span aria-hidden="true">↗</span></button>
+      </footer>
+    </main>
+  </body>
+</html>

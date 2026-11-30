@@ -1,0 +1,19 @@
+{
+  "name": "mindnote-extension",
+  "version": "0.3.1",
+  "private": true,
+  "type": "module",
+  "description": "Lưu những đoạn đáng nhớ ngay khi đọc trên web.",
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check.mjs",
+    "package": "node scripts/package.mjs",
+    "package:store": "node scripts/package.mjs --store",
+    "smoke": "node scripts/smoke.mjs",
+    "server": "node server/index.mjs",
+    "smoke:anchors": "node scripts/anchor-browser-check.mjs",
+    "smoke:page": "node scripts/page-tools-smoke.mjs",
+    "smoke:reload": "node scripts/reload-repro.mjs"
+  },
+  "engines": { "node": ">=22.13.0" }
+}
